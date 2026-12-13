@@ -10,8 +10,14 @@ export const size = {
 };
 export const contentType = 'image/png';
 
+/**
+ * Image d'aperçu des liens (WhatsApp, Facebook, LinkedIn…).
+ * WhatsApp n'affiche qu'un carré découpé au centre de l'image :
+ * tout le contenu tient donc dans le carré central de 630 × 630 px,
+ * pour que le logo reste entier partout.
+ */
 export default async function OpenGraphImage() {
-  const logo = await readFile(join(process.cwd(), 'public', 'logo.png'));
+  const logo = await readFile(join(process.cwd(), 'public', 'og-logo.png'));
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`;
 
   return new ImageResponse(
@@ -21,105 +27,49 @@ export default async function OpenGraphImage() {
           width: '100%',
           height: '100%',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
-          gap: 76,
-          padding: '74px',
-          background:
-            'linear-gradient(120deg, #141311 0%, #211e19 60%, #30271f 100%)',
-          color: '#f7f3ec',
+          justifyContent: 'center',
+          background: '#f7f3ec',
+          color: '#0c0b0a',
           fontFamily: 'Arial, sans-serif',
         }}
       >
+        <img src={logoSrc} width={272} height={280} />
         <div
           style={{
-            width: 390,
-            height: 450,
-            flexShrink: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderRadius: 28,
-            background: '#f7f3ec',
+            marginTop: 34,
+            fontSize: 46,
+            fontWeight: 700,
+            letterSpacing: 12,
+            paddingLeft: 12, // compense l'espacement après la dernière lettre
+            textTransform: 'uppercase',
           }}
         >
-          <img
-            src={logoSrc}
-            width="330"
-            height="330"
-            style={{ objectFit: 'contain' }}
-          />
+          AM Atelier
         </div>
         <div
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            flex: 1,
+            width: 64,
+            height: 3,
+            marginTop: 18,
+            background: '#c05f3a',
+          }}
+        />
+        <div
+          style={{
+            marginTop: 18,
+            color: '#9c4a28',
+            fontSize: 22,
+            letterSpacing: 5,
+            paddingLeft: 5,
+            textTransform: 'uppercase',
           }}
         >
-          <div
-            style={{
-              color: '#d99a5b',
-              fontSize: 19,
-              letterSpacing: 5,
-              textTransform: 'uppercase',
-            }}
-          >
-            Microciment &amp; Béton Ciré
-          </div>
-          <div
-            style={{
-              marginTop: 24,
-              fontFamily: 'Georgia, serif',
-              fontSize: 68,
-              lineHeight: 1,
-              letterSpacing: -2,
-            }}
-          >
-            AM Atelier
-          </div>
-          <div
-            style={{
-              width: 78,
-              height: 3,
-              marginTop: 28,
-              background: '#c05f3a',
-            }}
-          />
-          <div
-            style={{
-              marginTop: 24,
-              maxWidth: 560,
-              color: '#e2d8c8',
-              fontFamily: 'Georgia, serif',
-              fontSize: 30,
-              lineHeight: 1.35,
-            }}
-          >
-            Finitions haut de gamme pour villas &amp; espaces d’exception
-          </div>
-          <div
-            style={{
-              marginTop: 28,
-              color: '#ccbeab',
-              fontSize: 18,
-              letterSpacing: 1,
-            }}
-          >
-            Sols · Murs · Salles de bain · Cuisines
-          </div>
-          <div
-            style={{
-              marginTop: 34,
-              color: '#a99c88',
-              fontSize: 18,
-            }}
-          >
-            hamzaweb-nine.vercel.app
-          </div>
+          Microciment &amp; Béton Ciré
         </div>
       </div>
     ),
-    size,
+    size
   );
 }
