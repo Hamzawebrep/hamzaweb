@@ -32,8 +32,10 @@ export function SocialLinks({
             rel="noopener noreferrer"
             aria-label={link.label}
             title={link.label}
-            whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.06 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+            whileHover={shouldReduceMotion ? {} : { y: -4, scale: 1.06 }}
+            // Toujours défini (objet vide si mouvement réduit) pour que le HTML
+            // serveur et client soient identiques à l'hydratation.
+            whileTap={shouldReduceMotion ? {} : { scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 420, damping: 22 }}
             className={cn(
               'group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta',
