@@ -67,13 +67,6 @@ export async function generateMetadata({
       description: t('description'),
       images: ['/opengraph-image'],
     },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        fr: '/fr',
-        en: '/en',
-      },
-    },
   };
 }
 

@@ -1,28 +1,16 @@
 // ------------------------------------------------------------------
-// Médias & constantes du site
-// Les visuels générés servent de placeholders : remplacez-les par
-// les photos réelles de vos chantiers (dossier /public).
+// Médias & constantes du site — uniquement des photos réelles (/public)
 // ------------------------------------------------------------------
 
-const IMAGE_API = 'https://coresg-normal.trae.ai/api/ide/v1/text_to_image';
-
-/** Construit une URL d'image générée (placeholder). */
-export const img = (prompt: string, size: string) =>
-  `${IMAGE_API}?prompt=${encodeURIComponent(prompt)}&image_size=${size}`;
-
 export const media = {
-  hero: img(
-    'luxury minimalist living room interior, seamless warm beige microcement concrete walls and floor, no grout joints, soft natural daylight, high-end architectural editorial photography, travertine tones, subtle shadows, ultra realistic',
-    'landscape_16_9'
-  ),
+  /** Fond du hero : grand format (desktop) et format portrait (mobile). */
+  hero: '/effet-beton/salon-microcemento-table-bois.jpeg',
+  heroMobile: '/effet-beton/escalier-bois-mur-beton.jpeg',
   beforeAfter: {
     before: '/avant.webp',
     after: '/apres.webp',
   },
-  advantagesImage: img(
-    'minimalist luxury boutique hotel lobby interior, warm travertine and terracotta tones, seamless concrete surfaces, ambient lighting, architectural photography, editorial',
-    'portrait_4_3'
-  ),
+  advantagesImage: '/effet-beton/mur-panneaux-portant-textiles.jpeg',
   /** Portrait réel du fondateur (CEO) — photo fournie par l'atelier. */
   ceo: '/hamza-tagdalt.png',
 } as const;

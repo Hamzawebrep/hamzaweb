@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { pageAlternates } from '@/lib/seo';
+
 import { Hero } from '@/components/sections/hero';
 import { Marquee } from '@/components/sections/marquee';
 import { Manifesto } from '@/components/sections/manifesto';
@@ -22,7 +24,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return { title: { absolute: t('title') } };
+  return { title: { absolute: t('title') }, alternates: pageAlternates(locale, '/') };
 }
 
 export default async function HomePage({

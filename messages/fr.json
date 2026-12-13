@@ -35,7 +35,7 @@
       { "value": "15", "suffix": "+", "label": "Ans de garantie" },
       { "value": "24", "suffix": "h", "label": "Délai de devis" }
     ],
-    "imageAlt": "Intérieur de luxe en béton ciré"
+    "imageAlt": "Séjour lumineux avec mur en microciment effet béton"
   },
   "marquee": {
     "items": [
@@ -91,16 +91,16 @@
     ]
   },
   "beforeAfter": {
-    "eyebrow": "Rénovation de précision",
-    "title": "Transformer sans démolir",
-    "text": "Glissez la barre centrale pour constater comment nous appliquons le microciment directement sur carrelage ancien, marbre ou sol existant en seulement 2 à 3 mm.",
-    "before": "Avant · Carrelage avec joints",
-    "after": "Après · Béton Ciré",
+    "eyebrow": "Avant / Après",
+    "title": "Une cuisine maçonnée, transformée",
+    "text": "Glissez la barre centrale pour comparer la même cuisine avant et après l'application du microciment : plans de travail, niches et façades deviennent une seule surface continue.",
+    "before": "Avant · Maçonnerie brute",
+    "after": "Après · Microciment",
     "beforeMobile": "Avant",
     "afterMobile": "Après",
     "sliderLabel": "Comparateur avant et après",
-    "beforeAlt": "Salle de bain avant rénovation, carrelage traditionnel",
-    "afterAlt": "Salle de bain après rénovation en béton ciré"
+    "beforeAlt": "Cuisine maçonnée avant travaux, plans de travail bruts",
+    "afterAlt": "La même cuisine après application du microciment"
   },
   "projects": {
     "eyebrow": "Portfolio",
@@ -124,7 +124,7 @@
   "advantages": {
     "eyebrow": "Ingénierie & esthétique",
     "title": "Conçu pour durer des décennies",
-    "imageAlt": "Hall d'hôtel minimaliste de luxe",
+    "imageAlt": "Mur en panneaux effet béton réalisé en microciment",
     "items": [
       {
         "tag": "Système anti-fissures exclusif",

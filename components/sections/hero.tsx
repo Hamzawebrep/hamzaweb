@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 
@@ -25,6 +25,15 @@ export function Hero() {
 
   const stats = t.raw('stats') as Stat[];
 
+  // Art direction : photo portrait sur mobile, grand format sur desktop.
+  const common = { alt: t('imageAlt'), fill: true, priority: true, sizes: '100vw' };
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({ ...common, src: media.hero, quality: 80 });
+  const {
+    props: { srcSet: mobileSrcSet, ...imgProps },
+  } = getImageProps({ ...common, src: media.heroMobile, quality: 75 });
+
   return (
     <section
       ref={ref}
@@ -32,14 +41,12 @@ export function Hero() {
     >
       {/* Image de fond parallaxe */}
       <motion.div style={{ y, scale }} className="absolute inset-0 -z-0">
-        <Image
-          src={media.hero}
-          alt={t('imageAlt')}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-55"
-        />
+        <picture>
+          <source media="(min-width: 640px)" srcSet={desktopSrcSet} />
+          <source media="(max-width: 639px)" srcSet={mobileSrcSet} />
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
+          <img {...imgProps} className="object-cover opacity-55" />
+        </picture>
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-transparent" />

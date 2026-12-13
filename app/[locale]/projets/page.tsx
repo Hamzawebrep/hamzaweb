@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { pageAlternates } from '@/lib/seo';
+
 import { PageHero } from '@/components/page-hero';
 import { ProjectGallery } from '@/components/sections/project-gallery';
 import { CtaBand } from '@/components/sections/cta-band';
@@ -12,7 +14,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.projects' });
-  return { title: t('metaTitle'), description: t('metaDesc') };
+  return {
+    title: t('metaTitle'),
+    description: t('metaDesc'),
+    alternates: pageAlternates(locale, '/projets'),
+  };
 }
 
 export default async function ProjectsPage({

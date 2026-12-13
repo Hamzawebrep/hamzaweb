@@ -35,7 +35,7 @@
       { "value": "15", "suffix": "+", "label": "Years of warranty" },
       { "value": "24", "suffix": "h", "label": "Quote turnaround" }
     ],
-    "imageAlt": "Luxury interior in béton ciré"
+    "imageAlt": "Bright living space with a concrete-effect microcement wall"
   },
   "marquee": {
     "items": [
@@ -91,16 +91,16 @@
     ]
   },
   "beforeAfter": {
-    "eyebrow": "Precision renovation",
-    "title": "Transform without demolishing",
-    "text": "Drag the central handle to see how we apply microcement directly over old tiles, marble or an existing floor in just 2 to 3 mm.",
-    "before": "Before · Tiled with joints",
-    "after": "After · Béton Ciré",
+    "eyebrow": "Before / After",
+    "title": "A masonry kitchen, transformed",
+    "text": "Drag the central handle to compare the same kitchen before and after microcement: worktops, niches and fronts become one continuous surface.",
+    "before": "Before · Raw masonry",
+    "after": "After · Microcement",
     "beforeMobile": "Before",
     "afterMobile": "After",
     "sliderLabel": "Before and after comparison",
-    "beforeAlt": "Bathroom before renovation, traditional tiles",
-    "afterAlt": "Bathroom after renovation in béton ciré"
+    "beforeAlt": "Masonry kitchen before the work, raw worktops",
+    "afterAlt": "The same kitchen after microcement"
   },
   "projects": {
     "eyebrow": "Portfolio",
@@ -124,7 +124,7 @@
   "advantages": {
     "eyebrow": "Engineering & aesthetics",
     "title": "Built to last for decades",
-    "imageAlt": "Minimalist luxury hotel lobby",
+    "imageAlt": "Concrete-effect panel wall finished in microcement",
     "items": [
       {
         "tag": "Exclusive anti-crack system",

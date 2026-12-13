@@ -11,15 +11,17 @@ const nextConfig: NextConfig = {
         destination: '/fr',
         permanent: false,
       },
+      // Une seule URL par page et par langue : les variantes croisées
+      // (ex. /fr/about, /en/projets) redirigent vers l'URL officielle.
+      ...[
+        ['/fr/about', '/fr/a-propos'],
+        ['/fr/projects', '/fr/projets'],
+        ['/fr/process', '/fr/processus'],
+        ['/en/a-propos', '/en/about'],
+        ['/en/projets', '/en/projects'],
+        ['/en/processus', '/en/process'],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'coresg-normal.trae.ai',
-      },
-    ],
   },
 };
 
